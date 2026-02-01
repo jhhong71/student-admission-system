@@ -1,0 +1,140 @@
+@charset "UTF-8";
+
+/* Fonts Imports */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css");
+@import url("https://cdn.jsdelivr.net/npm/noto-sans-kr-font@0.0.6/noto-sans-kr.min.css");
+@import url("https://fonts.googleapis.com/css2?family=Poppins:wght@100;300;400;500;600;700;900&display=swap");
+
+/* Font Families */
+$fonts: (
+  "pretendard": var(--Pretendard),
+  "suit": var(--SUIT),
+  "notosansKr": var(--notosansKr),
+  "poppins": var(--Poppins),
+  "spoqaHanSansNeo": var(--spoqaHanSansNeo),
+  "pretendardVariable": var(--pretendardVariable),
+  "saira": var(--Saira),
+  "GmarketSansBold": var(--GmarketSansBold),
+  "GmarketSansLight": var(--GmarketSansLight)
+);
+
+@each $name, $family in $fonts {
+  .pd-#{$name} { font-family: $family; }
+}
+
+/* Form Elements */
+select, button, textarea, input {
+  appearance: none;
+  padding: 0;
+  background: none;
+  border: none;
+  font-family: var(--Pretendard);
+  font-size: inherit;
+  font-weight: inherit;
+  letter-spacing: var(--font-let-spc);
+  color: inherit;
+  outline: 0;
+}
+
+input:not([type="checkbox"]):not([type="radio"]), select, textarea {
+  width: 100%;
+  caret-color: var(--primary-500);
+}
+
+/* Align Utils */
+.pd-text-center { text-align: center !important; }
+.pd-text-right { text-align: right !important; }
+.pd-text-left { text-align: left; }
+.pd-pos-ct {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Display & Visibility */
+.block { display: block; }
+.inline-block { display: inline-block; }
+.hide { display: none !important; }
+.blind {
+  position: absolute;
+  left: -3721em;
+}
+
+/* * SCSS Loop: Width Generation 
+ * 10px ~ 3000px (10px 단위)
+ */
+@for $i from 1 through 300 {
+  .pd-w#{$i * 10} { width: #{$i * 10}px; }
+}
+
+.pd-w-full, .pd-w-all { width: 100% !important; }
+.pd-w-auto { width: auto !important; }
+.pd-w-screen { width: 100vw; }
+
+/* * SCSS Loop: Height Generation 
+ * 10px ~ 300px (1px 단위)
+ */
+@for $i from 10 through 300 {
+  .pd-h#{$i} { height: #{$i}px; }
+}
+.pd-h-full { height: 100%; }
+.pd-h-screen { height: 100vh; }
+
+/* * SCSS Loop: Margin & Padding 
+ * 0px ~ 100px (1px 단위)
+ */
+@for $i from 0 through 100 {
+  // Margins
+  .pd-m#{$i} { margin: #{$i}px !important; }
+  .pd-mt#{$i} { margin-top: #{$i}px; }
+  .pd-mb#{$i} { margin-bottom: #{$i}px; }
+  .pd-ml#{$i} { margin-left: #{$i}px; }
+  .pd-mr#{$i} { margin-right: #{$i}px; }
+  .pd-mx#{$i} { margin-left: #{$i}px; margin-right: #{$i}px; }
+  .pd-my#{$i} { margin-top: #{$i}px; margin-bottom: #{$i}px; }
+  
+  // Negative Margins
+  .pd--mt#{$i} { margin-top: -#{$i}px; }
+
+  // Paddings
+  .pd-padding#{$i} { padding: #{$i}px; }
+  .pd-pt#{$i} { padding-top: #{$i}px; }
+  .pd-pb#{$i} { padding-bottom: #{$i}px; }
+  .pd-pl#{$i} { padding-left: #{$i}px; }
+  .pd-pr#{$i} { padding-right: #{$i}px; }
+  .pd-px#{$i} { padding-left: #{$i}px; padding-right: #{$i}px; }
+  .pd-py#{$i} { padding-top: #{$i}px; padding-bottom: #{$i}px; }
+}
+
+.pd-m-auto { margin: 0 auto; }
+
+/* Flex Utils */
+.pd-flex-row { display: flex; flex-direction: row; }
+.pd-flex-col { display: flex; flex-direction: column; }
+.pd-justify-center { justify-content: center; }
+.pd-space-between { justify-content: space-between; }
+.pd-align-center { align-items: center; }
+.pd-flex-wrap { flex-wrap: wrap; }
+
+/* Gap 1~60 */
+@for $i from 1 through 60 {
+  .pd-gap#{$i} { gap: #{$i}px; }
+}
+
+/* Borders */
+@for $i from 0 through 10 {
+  .pd-border#{$i} { border-width: #{$i}px; }
+  .pd-bt#{$i} { border-top-width: #{$i}px; }
+  .pd-bb#{$i} { border-bottom-width: #{$i}px; }
+}
+
+/* Skeleton Animation */
+.pd-animate-skeleton {
+  animation: pd-skeleton 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pd-skeleton {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.5; }
+}

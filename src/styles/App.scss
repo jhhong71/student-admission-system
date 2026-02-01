@@ -1,0 +1,468 @@
+// 1. 공통 스타일 불러오기
+// _variables.scss에 정의된 CSS 변수(:root)를 불러옵니다.
+@use "reset";
+@use "variables"; 
+@use "utils";
+
+// 2. 앱 전용 스타일 정의
+
+// 전체 레이아웃
+.app-container {
+  min-height: 100vh;
+  padding-bottom: 4rem;
+  background-color: var(--app-bg);
+  color: var(--app-text);
+  font-family: var(--font-main);
+}
+
+// 헤더
+.app-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--border-gray-dd);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+
+  .header-inner {
+    max-width: 48rem; // 약 768px
+    margin: 0 auto;
+    height: 4rem;
+    padding: 0 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+
+      .logo-badge {
+        background: var(--app-primary);
+        color: var(--white);
+        padding: 0.25rem 0.5rem;
+        border-radius: 4px;
+        font-weight: bold;
+        font-size: 0.75rem;
+      }
+
+      h1 {
+        font-size: 1.125rem;
+        font-weight: bold;
+        margin: 0;
+        color: var(--black-900);
+      }
+    }
+    
+    .header-sub {
+      font-size: 0.75rem;
+      color: var(--gray-300);
+    }
+  }
+}
+
+// 메인 컨텐츠 영역
+.app-main {
+  max-width: 48rem;
+  margin: 0 auto;
+  padding: 2rem 1rem;
+}
+
+// 단계 표시기 (Step Indicator)
+.step-indicator {
+  width: 100%;
+  margin-bottom: 2rem;
+
+  .steps-wrapper {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    position: relative;
+  }
+
+  .step-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    position: relative;
+    z-index: 10;
+
+    .step-circle {
+      width: 2rem;
+      height: 2rem;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.875rem;
+      font-weight: bold;
+      transition: background-color 0.3s;
+      background-color: var(--white);
+      border: 1px solid var(--border-gray-dd);
+      color: var(--gray-300);
+
+      &.active {
+        background-color: var(--app-primary);
+        color: var(--white);
+        border-color: var(--app-primary);
+      }
+    }
+
+    .step-label {
+      font-size: 0.75rem;
+      margin-top: 0.5rem;
+      font-weight: 500;
+      color: var(--gray-300);
+      
+      &.active { 
+        color: var(--app-primary); 
+        font-weight: bold;
+      }
+    }
+    
+    // 단계 사이의 연결선
+    .step-line {
+      position: absolute;
+      top: 1rem;
+      left: 50%;
+      width: 100%;
+      height: 2px;
+      z-index: -1;
+      
+      .line-active { background-color: var(--app-primary); height: 100%; }
+      .line-inactive { background-color: var(--border-gray-dd); height: 100%; }
+    }
+  }
+}
+
+// 폼 섹션 (카드 스타일)
+.form-section {
+  background: var(--white);
+  padding: 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  border: 1px solid var(--border-gray-dd);
+  margin-bottom: 1.5rem;
+  
+  // 애니메이션 효과
+  animation: fadeIn 0.4s ease-out forwards;
+
+  h2 {
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--black-900);
+
+    svg { color: var(--app-primary); }
+  }
+
+  h3 {
+    font-size: 1rem;
+    font-weight: bold;
+    margin-bottom: 1rem;
+    color: var(--black-900);
+  }
+
+  .terms-box {
+    background: var(--app-bg);
+    padding: 1rem;
+    border-radius: 4px;
+    border: 1px solid var(--border-gray-dd);
+    font-size: 0.875rem;
+    color: var(--gray-500); // 텍스트 컬러 수정
+    height: 8rem;
+    overflow-y: auto;
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .input-group {
+    margin-bottom: 1rem;
+    
+    label {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 600;
+      color: var(--black-900); // 라벨 컬러 진하게
+      margin-bottom: 0.5rem;
+    }
+
+    input[type="text"], 
+    input[type="tel"], 
+    select {
+      width: 100%;
+      border: 1px solid var(--border-gray-dd);
+      border-radius: 4px;
+      padding: 0.75rem;
+      outline: none;
+      font-size: 0.95rem;
+      background-color: var(--white);
+      
+      &:focus {
+        border-color: var(--app-primary);
+        box-shadow: 0 0 0 2px var(--app-primary-light);
+      }
+    }
+  }
+  
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    @media (min-width: 768px) {
+      grid-template-columns: 1fr 1fr;
+    }
+  }
+  
+  .flex-row {
+    display: flex;
+    gap: 0.5rem;
+  }
+}
+
+// 쌍둥이 토글 박스
+.twin-toggle-box {
+  background-color: var(--app-primary-light);
+  padding: 1rem;
+  border-radius: 8px;
+  border: 1px solid rgba(17, 132, 127, 0.2);
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+  margin-bottom: 1.5rem;
+  
+  .notice-text {
+    font-size: 0.75rem;
+    color: var(--app-primary);
+    margin-top: 0.5rem;
+    padding-left: 1.7rem;
+  }
+}
+
+.twin-form-expansion {
+  border-top: 1px dashed var(--gray-300);
+  padding-top: 1.5rem;
+  margin-top: 1.5rem;
+  background-color: #fafafa;
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+// 커스텀 체크박스/라디오 디자인
+.custom-control {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  cursor: pointer;
+  user-select: none;
+  margin-bottom: 0.25rem;
+  
+  .control-box {
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 1px solid var(--gray-300);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+    background-color: var(--white);
+    
+    &.checkbox { border-radius: 4px; }
+    &.radio { border-radius: 50%; }
+    
+    &.checked {
+      border-color: var(--app-primary);
+      background-color: var(--app-primary);
+      
+      &.radio {
+        background-color: var(--white); 
+        .radio-dot { transform: scale(1); }
+      }
+    }
+    
+    .radio-dot {
+      width: 0.75rem;
+      height: 0.75rem;
+      background-color: var(--app-primary);
+      border-radius: 50%;
+      transform: scale(0);
+      transition: transform 0.2s;
+    }
+  }
+  
+  span {
+    font-size: 0.95rem;
+    color: var(--black-900);
+    &.bold { font-weight: bold; }
+  }
+}
+
+.agreement-group {
+  .all-agree-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem;
+    border: 1px solid var(--border-gray-dd);
+    border-radius: 8px;
+    margin-bottom: 1rem;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: var(--white);
+    
+    &:hover { background-color: var(--app-primary-light); }
+    
+    .check-icon {
+      width: 1.5rem;
+      height: 1.5rem;
+      border: 1px solid var(--gray-300);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      
+      &.checked {
+        background-color: var(--app-primary);
+        border-color: var(--app-primary);
+      }
+    }
+  }
+  .sub-agree { margin-left: 0.5rem; margin-bottom: 0.5rem; }
+}
+
+// 버튼 스타일
+.footer-nav {
+  margin-top: 2rem;
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn {
+  padding: 0.75rem 1.5rem;
+  border-radius: 4px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  border: none;
+  font-size: 0.95rem;
+  
+  &.btn-primary {
+    background-color: var(--app-primary);
+    color: var(--white);
+    &:hover { opacity: 0.9; }
+  }
+  
+  &.btn-secondary {
+    background-color: var(--white);
+    border: 1px solid var(--gray-300);
+    color: var(--gray-300);
+    &:hover { background-color: var(--app-bg); }
+  }
+  
+  &.btn-ghost {
+    background-color: var(--app-bg);
+    color: var(--gray-300);
+    border: 1px solid var(--border-gray-dd);
+    padding: 0.5rem 1rem;
+    &:hover { background-color: var(--gray-200); }
+  }
+}
+
+// 접수증 (Receipt)
+.receipt-container {
+  background-color: var(--app-bg);
+  border: 2px dashed var(--gray-300);
+  border-radius: 8px;
+  padding: 2rem 1.5rem;
+  max-width: 24rem;
+  margin: 0 auto 2rem;
+  position: relative;
+  
+  .receipt-label {
+    position: absolute;
+    top: -0.75rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--white);
+    padding: 0 0.5rem;
+    font-size: 0.75rem;
+    font-weight: bold;
+    color: var(--gray-300);
+    border: 1px solid var(--border-gray-dd);
+    border-radius: 4px;
+  }
+  
+  .receipt-number {
+    font-family: monospace;
+    font-size: 2rem;
+    font-weight: bold;
+    color: var(--app-primary);
+    text-align: center;
+    margin-bottom: 1.5rem;
+    letter-spacing: 2px;
+  }
+  
+  .receipt-row {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+    font-size: 0.9rem;
+    
+    .label { color: var(--gray-300); }
+    .value { font-weight: bold; }
+  }
+}
+
+// 경고 박스
+.warning-box {
+  background-color: #fefce8;
+  border: 1px solid #fef08a;
+  color: #854d0e;
+  padding: 1rem;
+  border-radius: 4px;
+  margin-bottom: 1.5rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.875rem;
+}
+
+// 정보 확인 박스
+.info-review-box {
+  border: 1px solid var(--border-gray-dd);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 1rem;
+  
+  .header {
+    background-color: var(--app-bg);
+    padding: 0.75rem 1rem;
+    font-weight: bold;
+    border-bottom: 1px solid var(--border-gray-dd);
+    color: var(--black-900);
+    font-size: 0.9rem;
+  }
+  
+  .content {
+    padding: 1rem;
+    .row {
+      display: flex;
+      justify-content: space-between;
+      margin-bottom: 0.5rem;
+      font-size: 0.9rem;
+      .label { color: var(--gray-300); }
+      .value { font-weight: 500; color: var(--black-900); }
+    }
+  }
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

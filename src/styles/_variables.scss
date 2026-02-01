@@ -1,0 +1,132 @@
+/* Root Variables */
+:root {
+  --layout-width: 1280px;
+  --layout-padding: 5.13vw;
+  
+  /* Fonts */
+  --Pretendard: "Pretendard", sans-serif;
+  --SUIT: "SUIT", sans-serif;
+  --notosansKr: "Noto Sans KR", sans-serif;
+  --Poppins: "Poppins", sans-serif;
+  --spoqaHanSansNeo: "Spoqa Han Sans Neo", sans-serif;
+  --pretendardVariable: "Pretendard Variable", sans-serif;
+  --Saira: "Saira", sans-serif;
+  --GmarketSansBold: "GmarketSansBold", sans-serif;
+  --GmarketSansLight: "GmarketSansLight", sans-serif;
+
+  --font-main: "Pretendard", "Noto Sans KR", sans-serif;
+  --font-size: 16px;
+  --font-let-spc: -0.02em;
+  --line-height: 1.5;
+  --default-font-color: #46464F;
+  --disabled-color: #e7e7e7;
+  --notch: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+  
+  /* Project Custom Colors (Design) */
+  --app-primary: #11847F; /* 앱 메인 컬러 */
+  --app-primary-light: rgba(17, 132, 127, 0.05);
+  --app-bg: #f8fafc;
+  --app-text: #1e293b;
+  --border-gray-dd: #dddddd;
+
+  /* Primary Colors */
+  --primary-50: #F8F9FD;
+  --primary-100: #F2F2FC;
+  --primary-400: #0c62e3;
+  --primary-500: #1460d2;
+
+  /* Blacks & Grays */
+  --black-900: #000000;
+  --black-800: #121212;
+  --black-750: #222222;
+  --black-700: #303030;
+  --black-650: #3d3d3d;
+  --black-600: #404040;
+  --black-500: #555555;
+  --black-400: #8E8E8E;
+  --black-300: #B8B8B8;
+  --black-op-900: rgba(0,0,0,0.5);
+
+  --gray-80: #c8c8c8;
+  --gray-90: #c2c2c2;
+  --gray-100: #a9acac;
+  --gray-200: #929292;
+  --gray-250: #8e8e8e;
+  --gray-300: #8d96a5;
+  --gray-350: #757575;
+  --gray-400: #565656;
+  --gray-450: #6b6b6b;
+  --gray-500: #4a4a4a;
+  --gray-750: #414146;
+  --gray-800: #444748;
+
+  --dark-gray-500: #5c5c5c;
+  --dark-gray-600: #3e3e3e;
+
+  /* Whites */
+  --white: #ffffff;
+  --white-50: #FCFCFC;
+  --white-100: #fafafa;
+  --white-130: #f9f9f9;
+  --white-150: #F8F8F8;
+  --white-300: #F5F5F5;
+  --white-400: #f1f1f1;
+  --white-450: #E8E8E8;
+  --white-500: #eaeaea;
+  --white-600: #DDDDDD;
+  --white-650: #e5e5e5;
+
+  /* Other Colors */
+  --purple-gray-50: #f4f2fa;
+  --blue-gray-50: #EBECF0;
+  --blue-gray-100: #DFE3E9;
+  --sky-blue-50: #f2f8ff;
+  --bora-50: #f4f2fa;
+  --bora-500: #8B5CD4;
+  --orange-50: #fcf4f4;
+  --orange-500: #FA7C35;
+  --orange-600: #F86A0E;
+  --orange-650: #ff6b00;
+  --orange-700: #ff5c00;
+  --blue-400: #256fff;
+  --blue-500: #2269D1;
+  --blue-600: #0c62e3;
+  --indigo-800: #071c3a;
+  --slate-blue-500: #5C61D4;
+  --green-50: #e9f4f3;
+  --green-500: #80B430;
+  --green-600: #007a31;
+  --red-500: #E43E3E;
+  --red-600: #D23325;
+
+  /* Status Colors */
+  --online-400: #3851aa; --online-500: #3851aa; --online-600: #3851aa;
+  --offline-400: #aa64c2; --offline-500: #aa64c2; --offline-600: #aa64c2;
+  --blended-400: #8e8a21; --blended-500: #8e8a21; --blended-600: #8e8a21;
+  --burn-400: #1792ea; --burn-500: #1792ea; --burn-600: #1792ea;
+  --attClass-400: #00a524; --attClass-500: #00a524; --attClass-600: #00a524;
+  --comp-400: #0e8e8e; --comp-500: #0e8e8e; --comp-600: #0e8e8e;
+  --notSel-400: #565656; --notSel-500: #565656; --notSel-600: #565656;
+  --appl-400: #f15e1f; --appl-500: #f15e1f; --appl-600: #f15e1f;
+  --ess-400: #22a0c8; --ess-500: #22a0c8; --ess-600: #22a0c8;
+  --sel-400: #f5a201; --sel-500: #f5a201; --sel-600: #f5a201;
+  --pass-400: #0395ff; --pass-500: #0395ff; --pass-600: #0395ff;
+  --fail-400: #aa3c3c; --fail-500: #aa3c3c; --fail-600: #aa3c3c;
+  --hw-400: #6b24b1; --hw-500: #6b24b1; --hw-600: #6b24b1;
+  --test-400: #2461d8; --test-500: #2461d8; --test-600: #2461d8;
+  --attend-400: #fa6e42; --attend-500: #fa6e42; --attend-600: #fa6e42;
+  --comp-crit-400: #177e78; --comp-crit-500: #177e78; --comp-crit-600: #177e78;
+  --notComp-400: #db414a; --notComp-500: #db414a; --notComp-600: #db414a;
+  --rate-400: #e72599; --rate-500: #e72599; --rate-600: #e72599;
+
+  /* Theme & Special */
+  --theme-review: #ffbe0b;
+  --theme-userNm: #2b49b6;
+  --theme-b2c: #ff5c00;
+  --theme-b2c-hover: #cd3b1b;
+  --theme-red: #d23325;
+  
+  --scroll-width: 10px;
+  --scroll-bg: transparent;
+  --scroll-thumb-bg: #C4C7C7;
+}
